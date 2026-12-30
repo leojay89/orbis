@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조선 명창, 대한민국에 지금 강림! — 크랙(Crack) 스토리챗 아카이브</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif KR (명조) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Pretendard (고딕) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif KR"', 'serif'],
+                        sans: ['"Pretendard"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: {
+                            950: '#0a0908',
+                            900: '#12100e',
+                            800: '#1b1815',
+                            700: '#27221d',
+                        },
+                        hanji: '#F4EFE6',
+                        gold: '#D4AF37',
+                        dancheong: '#C84B31',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0908;
+            color: #F4EFE6;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.06), transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(200, 75, 49, 0.06), transparent 42%);
+        }
+        /* 아카이브 카드 기본 */
+        .archive-card {
+            background: rgba(27, 24, 21, 0.72);
+            border: 1px solid rgba(244, 239, 230, 0.12);
+            transition: all 0.28s ease;
+        }
+        .archive-card:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            background: rgba(33, 29, 25, 0.9);
+            transform: translateY(-2px);
+        }
+        /* 상단 고정 네비게이션 */
+        .archive-nav {
+            background: rgba(10, 9, 8, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(244, 239, 230, 0.1);
+        }
+        /* 전통 낙관/도장 느낌 뱃지 */
+        .stamp {
+            border: 1px solid rgba(200, 75, 49, 0.65);
+            color: #e87a64;
+            background: rgba(200, 75, 49, 0.1);
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0908; }
+        ::-webkit-scrollbar-thumb { background: #2e2923; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-gold selection:text-ink-950">
+
+    <!-- 상단 고정 내비게이션 바 -->
+    <header class="fixed top-0 left-0 right-0 z-50 archive-nav">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 로고 -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm border border-gold/60 bg-dancheong/15 flex items-center justify-center font-serif font-bold text-gold text-sm group-hover:bg-gold group-hover:text-ink-950 transition-colors">
+                        月
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif font-bold text-sm sm:text-base text-hanji tracking-tight">조선 명창, 대한민국에 지금 강림!</span>
+                        <span class="block text-[10px] tracking-[0.18em] text-gold/80 uppercase">Crack Story Archive</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="hidden md:flex items-center gap-7 text-sm text-hanji/75">
+                    <a href="#world" class="hover:text-gold transition-colors">세계관</a>
+                    <a href="#rules" class="hover:text-gold transition-colors">진행 규칙</a>
+                    <a href="#stages" class="hover:text-gold transition-colors">주요 무대</a>
+                    <a href="#characters" class="hover:text-gold transition-colors">인물 기록</a>
+                </nav>
+
+                <!-- 우측 버튼 & 모바일 메뉴 -->
+                <div class="flex items-center gap-2">
+                    <a href="#cta" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-sm text-xs font-semibold bg-gold text-ink-950 hover:bg-hanji transition-colors">
+                        <span>크랙에서 시작</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-hanji/80 hover:text-gold" aria-label="메뉴 열기">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ink-900 border-t border-hanji/10 px-4 py-3 space-y-1 text-sm">
+            <a href="#world" class="block px-3 py-2 text-hanji/85 hover:text-gold">세계관</a>
+            <a href="#rules" class="block px-3 py-2 text-hanji/85 hover:text-gold">진행 규칙</a>
+            <a href="#stages" class="block px-3 py-2 text-hanji/85 hover:text-gold">주요 무대</a>
+            <a href="#characters" class="block px-3 py-2 text-hanji/85 hover:text-gold">인물 기록</a>
+            <a href="#cta" class="block mt-2 px-3 py-2.5 text-center font-semibold bg-gold text-ink-950 rounded-sm">크랙에서 시작하기</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. 히어로 섹션 (첫인상 + 핵심 요약) -->
+        <section class="pt-28 pb-14 md:pt-36 md:pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-hanji/15 pb-12">
+                <!-- 좌측 타이틀 & 설명 -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-gold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-dancheong"></span>
+                        <span>역사 판타지 · 현대 타임슬립 · 음악·버스킹 성장물</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.3rem] font-bold leading-[1.28] tracking-tight text-hanji">
+                        조선 제일의 소리,<br>
+                        서울 한복판에<br>
+                        <span class="text-gold">울려 퍼지다.</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-hanji/75 leading-relaxed max-w-2xl">
+                        조선시대를 풍미하던 천재 명창 <strong class="text-hanji font-semibold">'월아(月娥)'</strong>가 어느 날 밤 21세기 대한민국의 버스킹 거리 한가운데로 떨어졌다. 가야금 대신 마이크를, 기방 대신 홍대 거리를 마주한 그녀의 좌충우돌 현대 정착기.
+                    </p>
+                </div>
+
+                <!-- 우측 핵심 현황 카드 -->
+                <div class="lg:col-span-4">
+                    <div class="archive-card p-6 rounded-sm space-y-4">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-hanji/50 tracking-widest uppercase">Current Stage</span>
+                            <span class="stamp px-2 py-0.5 rounded-sm text-[11px] font-semibold">기록 중</span>
+                        </div>
+                        <div class="border-t border-hanji/10 pt-4 space-y-1.5">
+                            <div class="text-xs text-gold font-medium">현재 무대</div>
+                            <div class="font-serif text-xl font-bold text-hanji">서울 홍대 걷고싶은거리</div>
+                            <div class="text-xs text-hanji/60 flex items-center gap-2">
+                                <i class="fa-regular fa-clock text-dancheong"></i>
+                                <span>밤 9시 버스킹 현장 · 첫 만남 직전</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 flex gap-2">
+                            <a href="#stages" class="flex-1 text-center py-2.5 text-xs font-semibold border border-gold/40 text-gold hover:bg-gold hover:text-ink-950 transition-colors rounded-sm">
+                                무대 기록 보기 ↗
+                            </a>
+                            <a href="#characters" class="flex-1 text-center py-2.5 text-xs font-semibold bg-hanji/10 text-hanji hover:bg-hanji/20 transition-colors rounded-sm">
+                                인물 도감
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 핵심 수치 스트립 (4개) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-hanji/15 divide-y lg:divide-y-0 lg:divide-x divide-hanji/10">
+                <div class="py-6 px-3 sm:px-6">
+                    <div class="text-[11px] text-hanji/50 tracking-wider uppercase mb-1.5">Origin Era</div>
+                    <div class="text-xs text-gold mb-1">출신 시대</div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold text-hanji">조선 후기</div>
+                </div>
+                <div class="py-6 px-3 sm:px-6">
+                    <div class="text-[11px] text-hanji/50 tracking-wider uppercase mb-1.5">Key Metrics</div>
+                    <div class="text-xs text-gold mb-1">핵심 지표</div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold text-hanji">호감도 &amp; 인지도</div>
+                </div>
+                <div class="py-6 px-3 sm:px-6">
+                    <div class="text-[11px] text-hanji/50 tracking-wider uppercase mb-1.5">Main Stages</div>
+                    <div class="text-xs text-gold mb-1">주요 무대</div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold text-hanji">서울 4대 거점</div>
+                </div>
+                <div class="py-6 px-3 sm:px-6">
+                    <div class="text-[11px] text-hanji/50 tracking-wider uppercase mb-1.5">Characters</div>
+                    <div class="text-xs text-gold mb-1">등장인물</div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold text-hanji">월아 외 5인+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 세계관 섹션 (#world — '시대를 건넌 소리') -->
+        <section id="world" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="text-xs font-semibold tracking-[0.2em] text-gold uppercase mb-2">01 · World Archive</div>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-hanji">시대를 건넌 소리</h2>
+                </div>
+                <p class="text-sm text-hanji/65 max-w-md">
+                    세월을 건너온 한 사람의 목소리가, 가장 차갑고 화려한 2026년의 밤거리를 어떻게 바꾸어 놓는지 기록합니다.
+                </p>
+            </div>
+
+            <!-- 3대 핵심 카드 (01~03) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="archive-card p-7 rounded-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-hanji/10 pb-3">
+                        <span class="font-serif text-2xl font-bold text-gold">01</span>
+                        <span class="text-[11px] text-hanji/45 uppercase tracking-wider">Arrival</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-hanji">예고 없는 강림</h3>
+                    <p class="text-sm text-hanji/75 leading-relaxed">
+                        조선에서 명창으로 이름을 떨치던 월아가 이유도 모른 채 2026년 대한민국 서울 한복판에 떨어진 사건. 눈앞에 펼쳐진 네온사인과 낯선 소음 속에서 그녀가 믿을 수 있는 건 자신의 목청뿐입니다.
+                    </p>
+                </div>
+
+                <div class="archive-card p-7 rounded-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-hanji/10 pb-3">
+                        <span class="font-serif text-2xl font-bold text-gold">02</span>
+                        <span class="text-[11px] text-hanji/45 uppercase tracking-wider">Busking</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-hanji">버스킹이라는 새로운 풍류</h3>
+                    <p class="text-sm text-hanji/75 leading-relaxed">
+                        앰프, 마이크, 스마트폰, SNS까지. 처음 보는 문물 속에서 월아는 '소리' 하나로 다시 사람들을 홀립니다. 조선의 한(恨)과 흥이 21세기의 밤거리와 만나는 순간입니다.
+                    </p>
+                </div>
+
+                <div class="archive-card p-7 rounded-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-hanji/10 pb-3">
+                        <span class="font-serif text-2xl font-bold text-gold">03</span>
+                        <span class="text-[11px] text-hanji/45 uppercase tracking-wider">Narrative</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-hanji">당신의 선택이 만드는 서사</h3>
+                    <p class="text-sm text-hanji/75 leading-relaxed">
+                        낯선 현대에 적응하도록 돕는 유일한 조력자(유저)와의 관계. 그리고 그녀를 둘러싼 매니저, 기획사 대표, 실력파 라이벌 보컬리스트까지 얽히며 이야기가 확장됩니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 긴장감 부여 배너 -->
+            <div class="border border-dancheong/50 bg-dancheong/10 p-7 sm:p-9 rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="text-xs font-semibold text-[#f08b75] tracking-wider uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Tension &amp; Conflict
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-hanji">인지도가 오를수록, 시선은 더 뜨거워진다.</h3>
+                    <p class="text-sm text-hanji/80 leading-relaxed">
+                        길거리 버스킹에서 화제의 바이럴 영상으로, 그리고 방송국 섭외와 대형 무대로. 세상이 월아를 알아볼수록 그녀의 정체를 의심하는 시선도, 언젠가 조선으로 돌아가야 할지도 모른다는 갈등도 함께 깊어집니다.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <span class="inline-block px-4 py-2 border border-gold/40 text-gold text-xs font-semibold tracking-wider rounded-sm">
+                        멀티 엔딩 분기 시스템
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 진행 규칙 섹션 (#rules — '크랙 플레이 가이드') -->
+        <section id="rules" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-hanji/10">
+            <div class="mb-12">
+                <div class="text-xs font-semibold tracking-[0.2em] text-gold uppercase mb-2">02 · Play Guide</div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-hanji mb-4">크랙 플레이 가이드</h2>
+                <!-- 핵심 대원칙 강조 박스 -->
+                <div class="archive-card p-5 sm:p-6 border-l-4 border-l-gold rounded-sm max-w-3xl">
+                    <p class="text-sm sm:text-base text-hanji leading-relaxed">
+                        <strong class="text-gold">대원칙 :</strong> '호감도'와 '인지도', 두 가지 수치로 흘러가는 멀티 엔딩 스토리챗. 당신의 대화 한 줄이 월아의 마음과 대한민국의 반응을 동시에 움직입니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 01~06번 번호 매김 목록 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 border-t border-hanji/15">
+                <div class="py-6 border-b border-hanji/10 flex gap-5">
+                    <span class="font-serif text-xl font-bold text-gold shrink-0">01</span>
+                    <div class="space-y-1.5">
+                        <h3 class="font-bold text-hanji text-base">호감도 시스템 <span class="text-xs font-normal text-hanji/55 ml-1">(-100 ~ +100)</span></h3>
+                        <p class="text-sm text-hanji/75 leading-relaxed">월아를 대하는 태도와 선택에 따라 마음을 열거나 경계합니다. 다정한 배려는 신뢰를 쌓고, 무례한 언행은 그녀를 다시 고독 속으로 밀어냅니다.</p>
+                    </div>
+                </div>
+
+                <div class="py-6 border-b border-hanji/10 flex gap-5">
+                    <span class="font-serif text-xl font-bold text-gold shrink-0">02</span>
+                    <div class="space-y-1.5">
+                        <h3 class="font-bold text-hanji text-base">인지도 시스템 <span class="text-xs font-normal text-hanji/55 ml-1">(0 ~ 100%)</span></h3>
+                        <p class="text-sm text-hanji/75 leading-relaxed">버스킹 성공, SNS 바이럴, 공연 기획 등을 통해 대한민국에서의 명성이 올라갑니다. 일정 구간을 넘으면 새로운 무대와 인물이 해금됩니다.</p>
+                    </div>
+                </div>
+
+                <div class="py-6 border-b border-hanji/10 flex gap-5">
+                    <span class="font-serif text-xl font-bold text-gold shrink-0">03</span>
+                    <div class="space-y-1.5">
+                        <h3 class="font-bold text-hanji text-base">조선식 화법과 문화 충격</h3>
+                        <p class="text-sm text-hanji/75 leading-relaxed">스마트폰, 컵라면, 에스컬레이터, 현대 유행어까지. 처음 접하는 문물 앞에서의 생생한 반응과 고풍스러운 조선식 말투의 대비를 즐길 수 있습니다.</p>
+                    </div>
+                </div>
+
+                <div class="py-6 border-b border-hanji/10 flex gap-5">
+                    <span class="font-serif text-xl font-bold text-gold shrink-0">04</span>
+                    <div class="space-y-1.5">
+                        <h3 class="font-bold text-hanji text-base">비주얼 노벨 대화 양식</h3>
+                        <p class="text-sm text-hanji/75 leading-relaxed">표정 변화와 섬세한 행동 묘사, 상황별 상태창(현재 장소·호감도·인지도)이 깔끔하게 분리되어 한 편의 웹소설처럼 몰입감을 높입니다.</p>
+                    </div>
+                </div>
+
+                <div class="py-6 border-b border-hanji/10 flex gap-5">
+                    <span class="font-serif text-xl font-bold text-gold shrink-0">05</span>
+                    <div class="space-y-1.5">
+                        <h3 class="font-bold text-hanji text-base">음악과 무대 연출</h3>
+                        <p class="text-sm text-hanji/75 leading-relaxed">판소리, 민요, 현대 가요와의 퓨전 무대를 직접 기획하고 선곡하여 관객의 떼창과 기립박수를 이끌어내 보세요.</p>
+                    </div>
+                </div>
+
+                <div class="py-6 border-b border-hanji/10 flex gap-5">
+                    <span class="font-serif text-xl font-bold text-gold shrink-0">06</span>
+                    <div class="space-y-1.5">
+                        <h3 class="font-bold text-hanji text-base">다채로운 엔딩 분기</h3>
+                        <p class="text-sm text-hanji/75 leading-relaxed">호감도와 인지도 조합에 따라 '대한민국 톱스타', '둘만의 작은 무대', '조선으로의 귀환' 등 전혀 다른 결말에 도달합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 4대 핵심 요소 키워드 카드 -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+                <div class="archive-card p-5 rounded-sm text-center">
+                    <div class="text-gold text-lg mb-2"><i class="fa-regular fa-heart"></i></div>
+                    <div class="font-serif font-bold text-hanji">호감도</div>
+                    <div class="text-xs text-hanji/55 mt-1">관계와 신뢰의 척도</div>
+                </div>
+                <div class="archive-card p-5 rounded-sm text-center">
+                    <div class="text-gold text-lg mb-2"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="font-serif font-bold text-hanji">인지도</div>
+                    <div class="text-xs text-hanji/55 mt-1">명성과 바이럴 파급력</div>
+                </div>
+                <div class="archive-card p-5 rounded-sm text-center">
+                    <div class="text-gold text-lg mb-2"><i class="fa-solid fa-microphone-lines"></i></div>
+                    <div class="font-serif font-bold text-hanji">무대 연출</div>
+                    <div class="text-xs text-hanji/55 mt-1">선곡과 퓨전 퍼포먼스</div>
+                </div>
+                <div class="archive-card p-5 rounded-sm text-center">
+                    <div class="text-gold text-lg mb-2"><i class="fa-solid fa-code-branch"></i></div>
+                    <div class="font-serif font-bold text-hanji">엔딩 분기</div>
+                    <div class="text-xs text-hanji/55 mt-1">선택이 빚는 멀티 결말</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 주요 무대 섹션 (#stages — '서울의 밤, 소리가 닿는 곳') -->
+        <section id="stages" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-hanji/10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <div class="text-xs font-semibold tracking-[0.2em] text-gold uppercase mb-2">03 · Stages</div>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-hanji">서울의 밤, 소리가 닿는 곳</h2>
+                </div>
+                <p class="text-sm text-hanji/65">탭을 눌러 각 무대의 기록과 주요 이벤트를 확인하세요.</p>
+            </div>
+
+            <!-- 탭 버튼 -->
+            <div class="flex flex-wrap gap-2 mb-6" id="stage-tabs">
+                <button onclick="selectStage(0)" class="stage-tab px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-sm bg-gold text-ink-950 transition-colors">홍대 버스킹 거리</button>
+                <button onclick="selectStage(1)" class="stage-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors">당신의 작업실/자취방</button>
+                <button onclick="selectStage(2)" class="stage-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors">방송국 &amp; 대형 무대</button>
+                <button onclick="selectStage(3)" class="stage-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors">경복궁 야간개장</button>
+            </div>
+
+            <!-- 동적 무대 기록 카드 -->
+            <div class="archive-card p-7 sm:p-10 rounded-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span id="stage-code" class="text-gold font-semibold tracking-widest uppercase">STAGE 01</span>
+                        <span class="w-1 h-1 rounded-full bg-hanji/30"></span>
+                        <span id="stage-tag" class="stamp px-2 py-0.5 rounded-sm font-medium">시작 지점 · 인지도 0%+</span>
+                    </div>
+                    <h3 id="stage-title" class="font-serif text-2xl sm:text-3xl font-bold text-hanji">홍대 버스킹 거리</h3>
+                    <p id="stage-desc" class="text-sm sm:text-base text-hanji/80 leading-relaxed">
+                        월아가 처음 강림해 첫 소리를 낸 장소. 젊은 관객들과 스마트폰 카메라가 가득한 시작점입니다. 낯선 앰프 소리에 놀라면서도, 이내 첫 소절로 거리를 고요하게 만드는 명장면이 펼쳐집니다.
+                    </p>
+                </div>
+                <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-hanji/10 pt-6 lg:pt-0 lg:pl-8 space-y-3 text-xs sm:text-sm">
+                    <div class="text-hanji/50 uppercase tracking-wider text-[11px]">Stage Notes</div>
+                    <div class="flex justify-between gap-2"><span class="text-hanji/60">분위기</span><span id="stage-mood" class="text-hanji font-medium text-right">네온사인 · 열기</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-hanji/60">핵심 이벤트</span><span id="stage-event" class="text-gold font-medium text-right">첫 바이럴 영상 촬영</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 인물 기록 섹션 (#characters — '소리를 둘러싼 사람들') -->
+        <section id="characters" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-hanji/10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <div class="text-xs font-semibold tracking-[0.2em] text-gold uppercase mb-2">04 · Character Records</div>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-hanji">소리를 둘러싼 사람들</h2>
+                    <p class="text-sm text-hanji/65 mt-2">인물 카드를 클릭하면 상세 기록과 대표 대사가 열립니다.</p>
+                </div>
+
+                <!-- 소속/분류 필터 탭 -->
+                <div class="flex flex-wrap gap-2" id="char-filters">
+                    <button onclick="filterCharacters('all')" class="char-filter px-3.5 py-2 text-xs font-semibold rounded-sm bg-gold text-ink-950 transition-colors">전체</button>
+                    <button onclick="filterCharacters('hero')" class="char-filter px-3.5 py-2 text-xs font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors">주인공</button>
+                    <button onclick="filterCharacters('ally')" class="char-filter px-3.5 py-2 text-xs font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors">조력자·업계</button>
+                    <button onclick="filterCharacters('rival')" class="char-filter px-3.5 py-2 text-xs font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors">경쟁자</button>
+                </div>
+            </div>
+
+            <!-- 인물 카드 그리드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="char-grid">
+                <!-- 월아 -->
+                <button onclick="openCharModal(0)" data-group="hero" class="char-card text-left archive-card p-6 sm:p-7 rounded-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <span class="text-[11px] font-semibold text-gold tracking-wider uppercase">주인공 · 조선 명창</span>
+                                <h3 class="font-serif text-2xl font-bold text-hanji mt-1">월아 <span class="text-sm font-normal text-hanji/50">(月娥)</span></h3>
+                            </div>
+                            <span class="w-10 h-10 rounded-sm border border-gold/40 bg-dancheong/15 flex items-center justify-center font-serif text-gold font-bold">月</span>
+                        </div>
+                        <p class="text-sm text-hanji/75 leading-relaxed mb-4">
+                            20대 초반 느낌의 고운 한복 차림. 맑고 깊은 목소리의 천재 명창으로, 무대 위에선 당당하지만 현대 문물 앞에선 순진한 반전 매력을 지녔습니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-hanji/10 flex items-center justify-between text-xs text-hanji/60">
+                        <span>#조선화법 #반전매력 #절대음감</span>
+                        <span class="text-gold group-hover:translate-x-1 transition-transform">자세한 기록 →</span>
+                    </div>
+                </button>
+
+                <!-- 플레이어(당신) -->
+                <button onclick="openCharModal(1)" data-group="ally" class="char-card text-left archive-card p-6 sm:p-7 rounded-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <span class="text-[11px] font-semibold text-gold tracking-wider uppercase">조력자 · 현대인</span>
+                                <h3 class="font-serif text-2xl font-bold text-hanji mt-1">플레이어 <span class="text-sm font-normal text-hanji/50">(당신)</span></h3>
+                            </div>
+                            <span class="w-10 h-10 rounded-sm border border-hanji/25 bg-hanji/5 flex items-center justify-center text-hanji/80"><i class="fa-regular fa-user"></i></span>
+                        </div>
+                        <p class="text-sm text-hanji/75 leading-relaxed mb-4">
+                            홍대 밤거리에서 월아의 첫 소리를 들은 유일한 조력자이자 매니저. 그녀가 현대에 적응할 수 있도록 돕는 든든한 길잡이입니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-hanji/10 flex items-center justify-between text-xs text-hanji/60">
+                        <span>#유일한조력자 #매니저 #운명의상대</span>
+                        <span class="text-gold group-hover:translate-x-1 transition-transform">자세한 기록 →</span>
+                    </div>
+                </button>
+
+                <!-- 한지훈 -->
+                <button onclick="openCharModal(2)" data-group="ally" class="char-card text-left archive-card p-6 sm:p-7 rounded-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <span class="text-[11px] font-semibold text-gold tracking-wider uppercase">업계 · 인디 기획사 대표</span>
+                                <h3 class="font-serif text-2xl font-bold text-hanji mt-1">한지훈</h3>
+                            </div>
+                            <span class="w-10 h-10 rounded-sm border border-hanji/25 bg-hanji/5 flex items-center justify-center text-hanji/80"><i class="fa-solid fa-briefcase"></i></span>
+                        </div>
+                        <p class="text-sm text-hanji/75 leading-relaxed mb-4">
+                            홍대 버스킹 영상을 보고 월아에게 접근하는 날카로운 시선의 기획자. 그녀의 진짜 정체보다 '목소리의 가치'에 주목합니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-hanji/10 flex items-center justify-between text-xs text-hanji/60">
+                        <span>#기획사대표 #전략가 #대형무대</span>
+                        <span class="text-gold group-hover:translate-x-1 transition-transform">자세한 기록 →</span>
+                    </div>
+                </button>
+
+                <!-- 서다연 -->
+                <button onclick="openCharModal(3)" data-group="rival" class="char-card text-left archive-card p-6 sm:p-7 rounded-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <span class="text-[11px] font-semibold text-[#f08b75] tracking-wider uppercase">경쟁자 · 보컬리스트</span>
+                                <h3 class="font-serif text-2xl font-bold text-hanji mt-1">서다연</h3>
+                            </div>
+                            <span class="w-10 h-10 rounded-sm border border-dancheong/50 bg-dancheong/10 flex items-center justify-center text-[#f08b75]"><i class="fa-solid fa-music"></i></span>
+                        </div>
+                        <p class="text-sm text-hanji/75 leading-relaxed mb-4">
+                            현대 음악의 정점에 선 실력파 보컬리스트. 우연히 마주한 월아의 압도적인 재능에 강한 자극을 받으며 라이벌로 얽힙니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-hanji/10 flex items-center justify-between text-xs text-hanji/60">
+                        <span>#라이벌 #완벽주의 #콜라보가능</span>
+                        <span class="text-gold group-hover:translate-x-1 transition-transform">자세한 기록 →</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. 하단 CTA & 푸터 -->
+        <section id="cta" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-hanji/10">
+            <div class="archive-card p-8 sm:p-14 rounded-sm text-center space-y-6 border-gold/30">
+                <div class="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Begin Your Story</div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-hanji">
+                    지금, 월아의 첫 소리를<br class="sm:hidden"> 들으러 가시겠습니까?
+                </h2>
+                <p class="text-sm sm:text-base text-hanji/70 max-w-xl mx-auto">
+                    크랙(Crack)에서 〈조선 명창, 대한민국에 지금 강림!〉을 플레이하고, 서울의 밤거리에 새로운 전설을 써 내려가세요.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <a href="https://crack.wrtn.ai" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-sm text-sm font-bold bg-gold text-ink-950 hover:bg-hanji transition-colors inline-flex items-center justify-center gap-2">
+                        <span>크랙(Crack)에서 플레이하기</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <button onclick="copyPageLink()" class="w-full sm:w-auto px-7 py-3.5 rounded-sm text-sm font-semibold border border-hanji/25 text-hanji hover:border-gold hover:text-gold transition-colors inline-flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>아카이브 링크 복사</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-hanji/10 bg-ink-950 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-hanji/50">
+            <div class="font-serif text-hanji/80">조선 명창, 대한민국에 지금 강림! · Crack StoryChat Archive</div>
+            <div>© 2026 All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- 인물 상세 프로필 모달 -->
+    <div id="char-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-ink-900 border border-gold/40 rounded-sm max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+            <div class="flex items-start justify-between border-b border-hanji/10 pb-4">
+                <div>
+                    <div id="m-role" class="text-[11px] font-semibold text-gold tracking-wider uppercase"></div>
+                    <h3 id="m-name" class="font-serif text-2xl font-bold text-hanji mt-1"></h3>
+                </div>
+                <button onclick="closeCharModal()" class="p-1.5 text-hanji/50 hover:text-hanji" aria-label="닫기">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p id="m-desc" class="text-sm text-hanji/80 leading-relaxed"></p>
+            <div class="bg-ink-800 border-l-2 border-dancheong p-4 space-y-1.5">
+                <div class="text-[11px] text-[#f08b75] font-semibold">대표 대사</div>
+                <p id="m-quote" class="font-serif text-sm text-hanji italic leading-relaxed"></p>
+            </div>
+            <div class="text-xs text-hanji/75 bg-hanji/5 p-3.5 rounded-sm">
+                <strong class="text-gold">플레이 팁 :</strong> <span id="m-tip"></span>
+            </div>
+            <button onclick="closeCharModal()" class="w-full py-2.5 text-xs font-bold bg-gold text-ink-950 hover:bg-hanji transition-colors rounded-sm">
+                기록 닫기
+            </button>
+        </div>
+    </div>
+
+    <!-- 링크 복사 토스트 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] hidden items-center gap-2 px-5 py-2.5 rounded-sm bg-gold text-ink-950 text-xs font-bold shadow-xl">
+        <i class="fa-solid fa-check"></i>
+        <span>페이지 링크가 복사되었습니다.</span>
+    </div>
+
+    <script>
+        // 모바일 메뉴 토글
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // 주요 무대 탭 데이터
+        const stages = [
+            {
+                code: 'STAGE 01',
+                tag: '시작 지점 · 인지도 0%+',
+                title: '홍대 버스킹 거리',
+                desc: '월아가 처음 강림해 첫 소리를 낸 장소. 젊은 관객들과 스마트폰 카메라가 가득한 시작점입니다. 낯선 앰프 소리에 놀라면서도, 이내 첫 소절로 거리를 고요하게 만드는 명장면이 펼쳐집니다.',
+                mood: '네온사인 · 열기',
+                event: '첫 바이럴 영상 촬영'
+            },
+            {
+                code: 'STAGE 02',
+                tag: '일상 거점 · 호감도 상승',
+                title: '당신의 작업실/자취방',
+                desc: '낯선 현대 문물을 배우고, 다음 무대를 연습하며 둘만의 거리가 좁혀지는 공간입니다. 컵라면을 먹으며 신기해하는 월아와 사적인 대화를 나누기 좋습니다.',
+                mood: '아늑함 · 연습실',
+                event: '현대 문물 적응기 & 선곡'
+            },
+            {
+                code: 'STAGE 03',
+                tag: '중후반 무대 · 인지도 50%+',
+                title: '방송국 & 대형 무대',
+                desc: '인지도가 높아지면 진출하는 곳. 화려한 조명 아래 펼쳐지는 국악과 현대 음악의 콜라보 무대가 열리며, 업계 관계자들과 라이벌 서다연의 시선이 집중됩니다.',
+                mood: '화려함 · 긴장감',
+                event: '경연 및 콜라보 무대'
+            },
+            {
+                code: 'STAGE 04',
+                tag: '심층 이벤트 · 고호감도',
+                title: '경복궁 야간개장',
+                desc: '조선의 흔적이 남은 서울의 한복판. 고궁의 처마 아래에서 월아의 향수와 가장 깊은 속마음이 드러나는 장소로, 엔딩 분기에 결정적인 영향을 줍니다.',
+                mood: '고즈넉함 · 향수',
+                event: '귀환과 잔류의 갈등'
+            }
+        ];
+
+        function selectStage(idx) {
+            const s = stages[idx];
+            document.getElementById('stage-code').textContent = s.code;
+            document.getElementById('stage-tag').textContent = s.tag;
+            document.getElementById('stage-title').textContent = s.title;
+            document.getElementById('stage-desc').textContent = s.desc;
+            document.getElementById('stage-mood').textContent = s.mood;
+            document.getElementById('stage-event').textContent = s.event;
+
+            document.querySelectorAll('.stage-tab').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'stage-tab px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-sm bg-gold text-ink-950 transition-colors';
+                } else {
+                    btn.className = 'stage-tab px-4 py-2.5 text-xs sm:text-sm font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors';
+                }
+            });
+        }
+
+        // 인물 필터 탭
+        function filterCharacters(group) {
+            document.querySelectorAll('.char-filter').forEach(btn => {
+                btn.className = 'char-filter px-3.5 py-2 text-xs font-medium rounded-sm border border-hanji/15 text-hanji/75 hover:text-gold transition-colors';
+            });
+            event.target.className = 'char-filter px-3.5 py-2 text-xs font-semibold rounded-sm bg-gold text-ink-950 transition-colors';
+
+            document.querySelectorAll('.char-card').forEach(card => {
+                if (group === 'all' || card.getAttribute('data-group') === group) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 인물 상세 모달 데이터
+        const chars = [
+            {
+                role: '주인공 · 조선 명창',
+                name: '월아 (月娥)',
+                desc: '20대 초반 느낌의 고운 한복 차림. 맑고 깊은 목소리의 천재 명창으로, 무대에 오르면 관객을 압도하지만 일상에서는 스마트폰과 현대 음식 앞에서 눈을 반짝이는 순진한 반전 매력을 지녔습니다.',
+                quote: '“선비님… 아니, 매니저님. 이 네모난 거울 속에 제 목소리가 갇혀 있는 것입니까?”',
+                tip: '그녀의 자존심을 존중하며 현대 문물을 천천히 알려주면 호감도가 크게 상승합니다.'
+            },
+            {
+                role: '조력자 · 현대인',
+                name: '플레이어 (당신)',
+                desc: '평범한 일상을 보내다 홍대 밤거리에서 월아의 첫 소리를 들은 유일한 조력자. 그녀의 숙소와 연습, 버스킹 장비부터 무대 기획까지 함께 이끌어갑니다.',
+                quote: '“걱정 마세요. 이 시대에 적응할 때까지, 제가 가장 먼저 박수 쳐 줄게요.”',
+                tip: '크랙 유저 프로필에 이름과 성격을 간단히 적어두면 월아가 더욱 자연스럽게 부릅니다.'
+            },
+            {
+                role: '업계 · 인디 기획사 대표',
+                name: '한지훈',
+                desc: '홍대 버스킹 영상을 우연히 보고 월아에게 접근하는 날카로운 시선의 기획자. 차분하고 계산적이지만, 실력 있는 아티스트에게는 최고의 무대를 열어줄 줄 압니다.',
+                quote: '“저 목소리는 거리에서 썩히기엔 아깝습니다. 제게 맡기시죠.”',
+                tip: '인지도가 올라갈수록 그의 제안이 강해집니다. 계약 조건을 신중히 선택하세요.'
+            },
+            {
+                role: '경쟁자 · 실력파 보컬리스트',
+                name: '서다연',
+                desc: '현대 음악의 정점에 선 보컬리스트이자 완벽주의자. 자신과는 전혀 다른 결로 사람을 울리는 월아의 재능에 강한 자극을 받으며 점차 인정하게 됩니다.',
+                quote: '“장르가 다르다고 피할 생각 마. 다음 무대에선 제대로 붙어보자고.”',
+                tip: '적대하기보다 음악으로 정면 승부하거나 콜라보를 제안하면 특별한 전개가 열립니다.'
+            }
+        ];
+
+        const charModal = document.getElementById('char-modal');
+        function openCharModal(idx) {
+            const c = chars[idx];
+            document.getElementById('m-role').textContent = c.role;
+            document.getElementById('m-name').textContent = c.name;
+            document.getElementById('m-desc').textContent = c.desc;
+            document.getElementById('m-quote').textContent = c.quote;
+            document.getElementById('m-tip').textContent = c.tip;
+            charModal.classList.remove('hidden');
+            charModal.classList.add('flex');
+        }
+        function closeCharModal() {
+            charModal.classList.add('hidden');
+            charModal.classList.remove('flex');
+        }
+        charModal.addEventListener('click', (e) => {
+            if (e.target === charModal) closeCharModal();
+        });
+
+        // 링크 복사 토스트 (iframe 호환 execCommand 사용)
+        function copyPageLink() {
+            const el = document.createElement('input');
+            el.value = window.location.href;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
